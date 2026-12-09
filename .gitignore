@@ -7,5 +7,8 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
+# Secrets
+.env
+
 # Local notes
 /docs/plan-projektu.html
