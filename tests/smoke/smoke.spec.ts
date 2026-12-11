@@ -28,4 +28,15 @@ test.describe("Smoke tests", () => {
     await expect(page).toHaveURL(/\/account/);
     await expect(page.getByTestId("nav-menu")).toBeVisible();
   });
+
+  test.only("[TC-003] Wyszukiwarka zwraca wyniki", async ({ page }) => {
+    //Arrange
+    const productNames = page.getByTestId("product-name");
+    // Act
+    await page.goto("/");
+    await page.locator('[data-test="search-query"]').fill("Pliers");
+    await page.locator('[data-test="search-submit"]').click();
+    // Assert
+    await expect(productNames.first()).toContainText("Pliers");
+  });
 });
