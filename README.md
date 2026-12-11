@@ -8,9 +8,10 @@ Autor: Paweł Matusik
 
 ## Stack
 
-- [Playwright](https://playwright.dev) + TypeScript
-- GitHub Actions (uruchomienie przy każdym push i pull request)
+- Playwright + TypeScript
+- GH Actions (uruchomienie przy każdym push i pull request)
 - dotenv (konfiguracja lokalna), GitHub Secrets (CI)
+- Prettier
 
 ## Pokrycie testami
 
@@ -20,7 +21,7 @@ Autor: Paweł Matusik
 | TC-002 | Smoke | Logowanie poprawnymi danymi            | ✅     |
 | TC-003 | Smoke | Wyszukiwarka zwraca wyniki             | ✅     |
 | TC-004 | API   | `GET /products` zwraca listę produktów | ✅     |
-| TC-005 | API   | 
+| TC-005 | API   |
 
 ## Struktura projektu
 
@@ -44,12 +45,12 @@ npx playwright show-report
 
 Zmienne środowiskowe (`.env`, w CI GitHub Secrets):
 
-| Zmienna         | Opis                                                   |
-| --------------- | ------------------------------------------------------ |
-| `USER_EMAIL`    | e-mail konta testowego (zarejestruj własne na stronie) |
-| `USER_PASSWORD` | hasło konta testowego                                  |
-| `BASE_URL`      | opcjonalnie, adres UI (domyślnie strona publiczna)     |
-| `API_URL`       | opcjonalnie, adres API (domyślnie API publiczne)       |
+| Zmienna         | Opis                                                                                    |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `USER_EMAIL`    | e-mail konta testowego (zarejestruj własne na stronie (usuwają konto raz na jakiśczas)) |
+| `USER_PASSWORD` | hasło konta testowego                                                                   |
+| `BASE_URL`      | opcjonalnie, adres UI (domyślnie strona publiczna)                                      |
+| `API_URL`       | opcjonalnie, adres API (domyślnie API publiczne)                                        |
 
 ## CI
 
@@ -69,3 +70,8 @@ Raport HTML jest zapisywany jako artefakt przebiegu (Actions → wybrany run →
 
 Testy działają na publicznej, współdzielonej instancji demo, więc dane
 i konta mogą się zmieniać. Dlatego każdy test jest niezależny, a CI ponawia nieudane próby.
+
+**Cloudflare:** publiczna strona chroniona jest przez Cloudflare, który czasami blokuje
+ruch z GitHub Actions ekranem „Performing security verification”. Test, który to wykryje,
+jest w raporcie oznaczony jako _skipped_ z powodem (zamiast fałszywego błędu).
+Lokalnie testy przechodzą. Docelowe rozwiązanie: własna instancja Toolshop w Dockerze (plan rozwoju).
