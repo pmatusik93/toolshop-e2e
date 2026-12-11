@@ -35,7 +35,12 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        proxy: process.env.HTTPS_PROXY
+          ? { server: process.env.HTTPS_PROXY }
+          : undefined,
+      },
     },
 
     // {
