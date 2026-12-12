@@ -15,15 +15,15 @@ Autor: Paweł Matusik
 
 ## Pokrycie testami
 
-| ID     | Typ   | Scenariusz                             | Status |
-| ------ | ----- | -------------------------------------- | ------ |
-| TC-001 | Smoke | Strona główna ładuje listę produktów   | ✅     |
-| TC-002 | Smoke | Logowanie poprawnymi danymi            | ✅     |
-| TC-003 | Smoke | Wyszukiwarka zwraca wyniki             | ✅     |
-| TC-004 | API   | `GET /products` zwraca listę produktów | ✅     |
-| TC-005 | API   | `POST /users/login` ze złym hasłem → 401 | ✅   |
-| TC-006 | API   | `POST /users/login` z pustymi polami → 401 | ✅ |
-| TC-007 | API   | `POST /users/register` nowy unikalny użytkownik → 201 | ✅ |
+| ID     | Typ   | Scenariusz                                            | Status |
+| ------ | ----- | ----------------------------------------------------- | ------ |
+| TC-001 | Smoke | Strona główna ładuje listę produktów                  | ✅     |
+| TC-002 | Smoke | Logowanie poprawnymi danymi                           | ✅     |
+| TC-003 | Smoke | Wyszukiwarka zwraca wyniki                            | ✅     |
+| TC-004 | API   | `GET /products` zwraca listę produktów                | ✅     |
+| TC-005 | API   | `POST /users/login` ze złym hasłem → 401              | ✅     |
+| TC-006 | API   | `POST /users/login` z pustymi polami → 401            | ✅     |
+| TC-007 | API   | `POST /users/register` nowy unikalny użytkownik → 201 | ✅     |
 
 ## Struktura projektu
 
@@ -40,19 +40,19 @@ tests/
 ```bash
 npm ci
 npx playwright install chromium
-cp .env.example .env   # uzupełnij USER_EMAIL i USER_PASSWORD
+cp .env.example .env   # opcjonalnie - domyślne adresy działają bez pliku
 npx playwright test
 npx playwright show-report
 ```
 
-Zmienne środowiskowe (`.env`, w CI GitHub Secrets):
+Zmienne środowiskowe (opcjonalne, `.env`):
 
-| Zmienna         | Opis                                                                                    |
-| --------------- | --------------------------------------------------------------------------------------- |
-| `USER_EMAIL`    | e-mail konta testowego (zarejestruj własne na stronie (usuwają konto raz na jakiśczas)) |
-| `USER_PASSWORD` | hasło konta testowego                                                                   |
-| `BASE_URL`      | opcjonalnie, adres UI (domyślnie strona publiczna)                                      |
-| `API_URL`       | opcjonalnie, adres API (domyślnie API publiczne)                                        |
+| Zmienna    | Opis                                  |
+| ---------- | ------------------------------------- |
+| `BASE_URL` | adres UI (domyślnie strona publiczna) |
+| `API_URL`  | adres API (domyślnie API publiczne)   |
+
+Testy nie wymagają sekretów: użytkownicy testowi są tworzeni przez API w trakcie testu.
 
 ## CI
 
@@ -73,7 +73,10 @@ Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run →
 ## Ograniczenia
 
 Testy działają na publicznej, współdzielonej instancji demo, więc dane
-i konta mogą się zmieniać. Dlatego każdy test jest niezależny, a CI ponawia nieudane próby.
+i konta mogą się zmieniać. Dlatego każdy test jest niezależny (sam tworzy potrzebnego
+użytkownika przez API z unikalnym e-mailem i hasłem), a CI ponawia nieudane próby.
+Zwykły użytkownik nie może usuwać kont (`DELETE /users/{id}` → 403), więc każdy przebieg
+zostawia kilka kont testowych w bazie demo.
 
 **Cloudflare:** publiczna strona chroniona jest przez Cloudflare, który czasami blokuje
 ruch z GitHub Actions ekranem „Performing security verification”. Test, który to wykryje,

@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+const apiUrl = process.env.API_URL ?? "https://api.practicesoftwaretesting.com";
+
 test.describe("Smoke tests", { tag: "@smoke" }, () => {
   test("[TC-001] Strona główna ładuje listę produktów", async ({ page }) => {
     // Arrange
@@ -13,10 +15,30 @@ test.describe("Smoke tests", { tag: "@smoke" }, () => {
     await expect(productNames).toHaveCount(9);
   });
 
-  test("[TC-002] Logowanie poprawnymi danymi", async ({ page }) => {
-    // Arrange
-    const email = process.env.USER_EMAIL;
-    const password = process.env.USER_PASSWORD;
+  test("[TC-002] Logowanie poprawnymi danymi", async ({ page, request }) => {
+    // Arrange - świeże konto, bo konta na publicznej instancji są kasowane
+    const unique = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
+    const email = `smoke.${unique}@example.com`;
+    const password = `Tst!${unique}#Zq`;
+    const registration = await request.post(`${apiUrl}/users/register`, {
+      data: {
+        first_name: "Smoke",
+        last_name: "Tester",
+        address: {
+          street: "Testowa 1",
+          house_number: "1",
+          city: "Gdansk",
+          state: "Pomorskie",
+          country: "Poland",
+          postal_code: "80-001",
+        },
+        phone: "511512513",
+        dob: "1990-01-01",
+        password,
+        email,
+      },
+    });
+    expect(registration.status()).toBe(201);
 
     // Act
     await page.goto("/auth/login");
