@@ -40,4 +40,37 @@ test.describe("Authentication API", { tag: "@api" }, () => {
     expect(body.error).toContain("Invalid login request");
     expect(body).not.toHaveProperty("access_token");
   });
+
+  test("[TC-007] POST rejestracja nowego użytkownika zwraca 201", async ({
+    request,
+  }) => {
+    // Arrange
+    const endpoint = `${apiUrl}/users/register`;
+    const unique = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
+    const newUser = {
+      first_name: "Janusz",
+      last_name: "Nosacz",
+      address: {
+        street: "Cebulowa 21",
+        house_number: "37",
+        city: "Danzig",
+        state: "Pomorskie",
+        country: "Poland",
+        postal_code: "80-001",
+      },
+      phone: "511512513",
+      dob: "1970-01-01",
+      password: `Tst!${unique}#Zq`,
+      email: `j.nosacz.${unique}@example.com`,
+    };
+
+    // Act
+    const response = await request.post(endpoint, { data: newUser });
+    const body = await response.json();
+
+    // Assert
+    expect(response.status()).toBe(201);
+    expect(body).toHaveProperty("email", newUser.email);
+    expect(body).not.toHaveProperty("password");
+  });
 });
