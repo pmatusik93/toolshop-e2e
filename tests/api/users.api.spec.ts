@@ -1,0 +1,23 @@
+import { test, expect } from "@playwright/test";
+
+const apiUrl = process.env.API_URL ?? "https://api.practicesoftwaretesting.com";
+
+test.describe("Authentication API", { tag: "@api" }, () => {
+  test.only("[TC-005] POST logowanie ze złym hasłem", async ({ request }) => {
+    // Arrange
+    const endpoint = `${apiUrl}/users/login`;
+    const credentials = {
+      email: "nieistniejacy@example.com",
+      password: "ZleHaslo123!",
+    };
+
+    // Act
+    const response = await request.post(endpoint, { data: credentials });
+    const body = await response.json();
+
+    // Assert
+    expect(response.status()).toBe(401);
+    expect(body).toHaveProperty("error");
+    expect(body).not.toHaveProperty("access_token");
+  });
+});
