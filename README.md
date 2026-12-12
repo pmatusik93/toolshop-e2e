@@ -1,6 +1,7 @@
 # toolshop-e2e
 
 [![Playwright Tests](https://github.com/pmatusik93/toolshop-e2e/actions/workflows/playwright.yml/badge.svg)](https://github.com/pmatusik93/toolshop-e2e/actions/workflows/playwright.yml)
+[![Raport](https://img.shields.io/badge/raport-Playwright-blue)](https://pmatusik93.github.io/toolshop-e2e/)
 
 Portfolio projektu automatyzacji testów UI i API sklepu demo
 [Practice Software Testing (Toolshop)](https://practicesoftwaretesting.com).
