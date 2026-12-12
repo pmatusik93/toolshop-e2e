@@ -21,7 +21,9 @@ Autor: Paweł Matusik
 | TC-002 | Smoke | Logowanie poprawnymi danymi            | ✅     |
 | TC-003 | Smoke | Wyszukiwarka zwraca wyniki             | ✅     |
 | TC-004 | API   | `GET /products` zwraca listę produktów | ✅     |
-| TC-005 | API   |
+| TC-005 | API   | `POST /users/login` ze złym hasłem → 401 | ✅   |
+| TC-006 | API   | `POST /users/login` z pustymi polami → 401 | ✅ |
+| TC-007 | API   | `POST /users/register` nowy unikalny użytkownik → 201 | ✅ |
 
 ## Struktura projektu
 
@@ -55,7 +57,9 @@ Zmienne środowiskowe (`.env`, w CI GitHub Secrets):
 ## CI
 
 Workflow `.github/workflows/playwright.yml` uruchamia testy tylko na Chromium aby zaoszczędzić czas.
-Raport HTML jest zapisywany jako artefakt przebiegu (Actions → wybrany run → `playwright-report`).
+Po każdym przebiegu na `main` raport HTML jest publikowany na GitHub Pages:
+**[Najnowszy raport z testów](https://pmatusik93.github.io/toolshop-e2e/)**.
+Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run → `playwright-report`).
 
 ## Plan rozwoju
 
