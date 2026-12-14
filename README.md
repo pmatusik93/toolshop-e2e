@@ -10,28 +10,37 @@ Autor: Paweł Matusik
 ## Stack
 
 - Playwright + TypeScript
-- GH Actions (uruchomienie przy każdym push i pull request)
-- dotenv (konfiguracja lokalna), GitHub Secrets (CI)
+- GH Actions (uruchomienie przy każdym push i pull request), raport na GitHub Pages
+- dotenv (opcjonalna konfiguracja lokalna)
 - Prettier
 
 ## Pokrycie testami
 
-| ID     | Typ   | Scenariusz                                            | Status |
-| ------ | ----- | ----------------------------------------------------- | ------ |
-| TC-001 | Smoke | Strona główna ładuje listę produktów                  | ✅     |
-| TC-002 | Smoke | Logowanie poprawnymi danymi                           | ✅     |
-| TC-003 | Smoke | Wyszukiwarka zwraca wyniki                            | ✅     |
-| TC-004 | API   | `GET /products` zwraca listę produktów                | ✅     |
-| TC-005 | API   | `POST /users/login` ze złym hasłem → 401              | ✅     |
-| TC-006 | API   | `POST /users/login` z pustymi polami → 401            | ✅     |
-| TC-007 | API   | `POST /users/register` nowy unikalny użytkownik → 201 | ✅     |
+| ID     | Typ   | Poziom     | Scenariusz                                            | Status |
+| ------ | ----- | ---------- | ----------------------------------------------------- | ------ |
+| TC-001 | UI    | Smoke      | Strona główna ładuje listę produktów                  | ✅     |
+| TC-002 | UI    | Smoke      | Rejestracja przez API i logowanie przez UI            | ✅     |
+| TC-003 | UI    | Smoke      | Wyszukiwarka zwraca wyniki                            | ✅     |
+| TC-004 | API   | Smoke      | `GET /products` zwraca listę produktów                | ✅     |
+| TC-005 | API   | Regresja   | `POST /users/login` ze złym hasłem → 401              | ✅     |
+| TC-006 | API   | Regresja   | `POST /users/login` z pustymi polami → 401            | ✅     |
+| TC-007 | API   | Regresja   | `POST /users/register` nowy unikalny użytkownik → 201 | ✅     |
+| TC-008 | API   | Regresja   | `GET /products/nonexistent` → 404                     | ✅     |
+| TC-009 | API   | Regresja   | `GET /users/me` bez tokenu → 401                      | ✅     |
+
+Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --grep @smoke`.
+
+## Obserwacje
+
+- Logowanie z pustymi polami zwraca 401 (a nie 422 jak walidacja formularza rejestracji).
+- Hasła z publicznych wycieków są odrzucane przy rejestracji (422).
 
 ## Struktura projektu
 
 ```
 tests/
-├─ smoke/        # szybkie testy "czy aplikacja żyje"
-├─ api/          # testy REST API
+├─ smoke/        # testy UI "czy aplikacja żyje"
+├─ api/          # testy REST API (products, users)
 ├─ functional/   # (w planach) testy regresyjne
 └─ e2e/          # (w planach) pełne scenariusze
 ```
@@ -67,8 +76,8 @@ Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run →
 - [ ] Testy regresyjne: wyszukiwarka, katalog, koszyk
 - [ ] Page Object Model i fixtures
 - [ ] Scenariusz E2E: zakup produktu
-- [ ] Kolejne testy API (404, logowanie, `/users/me`)
-- [ ] Nightly (cron) i raport na GitHub Pages
+- [ ] Kolejne testy API (`/categories`, `/brands`, zabezpieczenie `DELETE /users/{id}` → 403)
+- [ ] Nightly (cron)
 - [ ] Testy wydajnościowe JMeter
 
 ## Ograniczenia
