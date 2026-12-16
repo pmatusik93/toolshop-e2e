@@ -1,4 +1,4 @@
-# toolshop-e2e
+# toolshop-e2e (work in progress)
 
 [![Playwright Tests](https://github.com/pmatusik93/toolshop-e2e/actions/workflows/playwright.yml/badge.svg)](https://github.com/pmatusik93/toolshop-e2e/actions/workflows/playwright.yml)
 [![Raport](https://img.shields.io/badge/raport-Playwright-blue)](https://pmatusik93.github.io/toolshop-e2e/)
