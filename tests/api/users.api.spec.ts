@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { ApiClient } from "../../api/ApiClient";
 
 const apiUrl = process.env.API_URL ?? "https://api.practicesoftwaretesting.com";
 
@@ -52,32 +53,17 @@ test.describe("Authentication API", { tag: "@api" }, () => {
     { tag: "@regression" },
     async ({ request }) => {
       // Arrange
-      const endpoint = `${apiUrl}/users/register`;
-      const unique = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
-      const newUser = {
-        first_name: "Janusz",
-        last_name: "Nosacz",
-        address: {
-          street: "Cebulowa 21",
-          house_number: "37",
-          city: "Danzig",
-          state: "Pomorskie",
-          country: "Poland",
-          postal_code: "80-001",
-        },
-        phone: "511512513",
-        dob: "1970-01-01",
-        password: `Tst!${unique}#Zq`,
-        email: `j.nosacz.${unique}@example.com`,
-      };
+      const api = new ApiClient(request);
+      const unique = Date.now().toString();
 
       // Act
-      const response = await request.post(endpoint, { data: newUser });
+      const user = await api.registerUser(unique);
+      const response = user.response;
       const body = await response.json();
 
       // Assert
       expect(response.status()).toBe(201);
-      expect(body).toHaveProperty("email", newUser.email);
+      expect(body).toHaveProperty("email", user.email);
       expect(body).not.toHaveProperty("password");
     },
   );
@@ -96,6 +82,26 @@ test.describe("Authentication API", { tag: "@api" }, () => {
       // Assert
       expect(response.status()).toBe(401);
       expect(body).toHaveProperty("message");
+    },
+  );
+
+  test(
+    "[TC-010] POST /users/login zwraca token",
+    { tag: "@regression" },
+    async ({ request }) => {
+      // Arrange
+      const api = new ApiClient(request);
+      const unique = Date.now().toString();
+
+      const user = await api.registerUser(unique);
+
+      // Act
+      const response = await api.login(user.email, user.password);
+      const body = await response.json();
+
+      // Assert
+      expect(response.status()).toBe(200);
+      expect(body).toHaveProperty("access_token");
     },
   );
 });

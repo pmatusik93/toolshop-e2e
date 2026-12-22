@@ -1,0 +1,40 @@
+# toolshop-e2e: kontekst dla AI
+
+## Projekt
+Portfolio QA (junior/mid, manual -> automatyzacja) na GitHubie: pmatusik93/toolshop-e2e.
+Testy Playwright + TypeScript dla https://practicesoftwaretesting.com (UI) i https://api.practicesoftwaretesting.com (API, Swagger: /api/documentation, JSON: /docs?api-docs.json).
+CI: GitHub Actions (.github/workflows/playwright.yml), tylko chromium, raport HTML publikowany na GitHub Pages (https://pmatusik93.github.io/toolshop-e2e/).
+Cel: CV na oferty (manual + API + dokumentacja, automatyzacja mile widziana). Użytkownik pisze testy sam, AI tłumaczy i sprawdza. Użytkownik ledwo zna Playwright.
+
+## Pliki
+- tests/smoke/smoke.spec.ts: UI TC-001 (lista 9 produktów), TC-002 (rejestracja API + logowanie UI, skip przy Cloudflare), TC-003 (wyszukiwarka "Pliers"). Tag @smoke.
+- tests/api/products.api.spec.ts: TC-004 (@smoke, GET /products), TC-008 (@regression, GET /products/nonexistent -> 404).
+- tests/api/users.api.spec.ts: TC-005 (zły login 401), TC-006 (puste pola 401), TC-007 (rejestracja 201, unikalny e-mail/hasło z Date.now), TC-009 (GET /users/me bez tokenu 401). Tag @regression.
+- playwright.config.ts: dotenv, BASE_URL, testIdAttribute "data-test", proxy Intela tylko lokalnie (HTTPS_PROXY).
+- docs/test-cases.md: TC-001..009 (automaty) + MT-01..05 (manualne, jeszcze niewykonane ręcznie).
+- README.md: badge, sekcja "W skrócie", tabela pokrycia, obserwacje, ograniczenia, plan rozwoju.
+- docs/plan-projektu.html: lokalna ściąga (w .gitignore).
+
+## Konwencje (zachowaj)
+- Tytuł: `[TC-0XX] METODA /endpoint opis wyniku`. Kolejne ID bez luk.
+- Wzorzec AAA z komentarzami // Arrange // Act // Assert. Zmienne: endpoint, response, body.
+- Plik wg zasobu (products, users), nie wg poziomu. Poziom przez tag: { tag: "@smoke" } lub "@regression"; @api na describe.
+- Fixtures w async ({ ... }): tylko używane (page / request). Bez nieużywanych zmiennych (np. body bez asercji).
+- apiUrl = process.env.API_URL ?? "https://api.practicesoftwaretesting.com". Bez sekretów; użytkownicy tworzeni przez POST /users/register z unikalnym e-mailem i hasłem (hasła z wycieków dają 422).
+- Prosto, krótko. Nie wprowadzaj POM/fixtures/JMeter przed wysyłką CV bez prośby. Użytkownik pisze sam, AI sprawdza i wyjaśnia po polsku.
+- Commity bez prefiksów AI, styl użytkownika, np. "TC-009 API users/me without token returns 401"; trailer Co-authored-by Copilot.
+- Po zmianach: npx prettier --write, npx playwright test, uzupełnić tabelę w README i docs/test-cases.md.
+
+## Ograniczenia
+- Cloudflare blokuje UI w CI (ekran "Performing security verification") -> test.skip z powodem. API bez problemu.
+- DELETE /users/{id} zwykłym userem -> 403 (konta nie da się sprzątać). Domyślne konto demo bywa blokowane/usuwane.
+- Publiczna instancja, licencja zakazuje własnego hostingu publicznego. Odrzucono Docker.
+- Swagger login: 200/400/401/403/423, brak 422. Puste pola -> 401 to zachowanie zgodne ze spec (obserwacja, nie bug).
+
+## Plan (kolejność)
+1. Kolejne testy API: TC-010 GET /categories (200, tablica wprost, nie "data"), TC-011 GET /brands, TC-012 DELETE /users/{id} zwykłym userem -> 403 (rejestracja -> login -> Bearer access_token), TC-013 POST /users/login poprawne dane -> 200 + access_token.
+2. Przejść MT-01..05 ręcznie na stronie i poprawić docs/test-cases.md.
+3. docs/bug-reports.md: 2 zgłoszenia (Jira) z wersji z błędami: with-bugs.practicesoftwaretesting.com / api-with-bugs.practicesoftwaretesting.com.
+4. Cron nightly w playwright.yml (schedule).
+5. Po wysyłce CV: UI E2E (koszyk), POM + fixtures, JMeter, "pytania na rozmowę".
+Podstawa do nowych testów: Swagger (https://api.practicesoftwaretesting.com/docs?api-docs.json) oraz wzorzec z tests/api/users.api.spec.ts
