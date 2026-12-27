@@ -18,7 +18,7 @@ test.describe("Catalog UI", { tag: "@ui" }, () => {
     },
   );
 
-  test.only(
+  test(
     "[TC-015] filtrowanie produktów po kategorii",
     { tag: "@smoke" },
     async ({ page }) => {

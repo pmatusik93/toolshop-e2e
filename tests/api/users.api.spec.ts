@@ -101,7 +101,8 @@ test.describe("Authentication API", { tag: "@api" }, () => {
 
       // Assert
       expect(response.status()).toBe(200);
-      expect(body).toHaveProperty("access_token");
+      expect(body.access_token).toEqual(expect.any(String));
+      expect(body.access_token.length).toBeGreaterThan(0);
     },
   );
 

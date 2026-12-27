@@ -42,14 +42,15 @@ test.describe("Smoke tests", { tag: "@smoke" }, () => {
   });
 
   test("[TC-003] Wyszukiwarka zwraca wyniki", async ({ page }) => {
-    //Arrange
+    // Arrange
     const productNames = page.getByTestId("product-name");
+
     // Act
     await page.goto("/");
     await page.getByTestId("search-query").fill("Pliers");
     await page.getByTestId("search-submit").click();
+
     // Assert
     await expect(productNames.first()).toContainText("Pliers");
   });
-
 });

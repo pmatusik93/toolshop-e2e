@@ -14,7 +14,7 @@ test.describe("Products API", { tag: "@api" }, () => {
       const response = await request.get(endpoint);
       const body = await response.json();
 
-      // Assert // sprawdzić czy zwraca 200, min jedno pole/przykładowe kilku pól z json body [swgr:https://api-v1.practicesoftwaretesting.com/api/documentation#/Product/getProducts]
+      // Assert
       expect(response.status()).toBe(200);
       expect(body.data.length).toBeGreaterThan(0);
       expect(body.data[0]).toHaveProperty("id");
@@ -79,5 +79,4 @@ test.describe("Products API", { tag: "@api" }, () => {
       expect(body[0]).toHaveProperty("name");
     },
   );
-
 });
