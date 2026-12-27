@@ -39,4 +39,44 @@ test.describe("Products API", { tag: "@api" }, () => {
       expect(body).toHaveProperty("message");
     },
   );
+
+  test(
+    "[TC-011] GET /categories zwraca listę kategorii",
+    { tag: ["@regression", "@smoke"] },
+    async ({ request }) => {
+      // Arrange
+      const endpoint = `${apiUrl}/categories`;
+
+      // Act
+      const response = await request.get(endpoint);
+      const body = await response.json();
+
+      // Assert
+      expect(response.status()).toBe(200);
+      expect(Array.isArray(body)).toBeTruthy();
+      expect(body.length).toBeGreaterThan(0);
+      expect(body[0]).toHaveProperty("id");
+      expect(body[0]).toHaveProperty("name");
+    },
+  );
+
+  test(
+    "[TC-012] GET /brands zwraca listę marek",
+    { tag: ["@regression", "@smoke"] },
+    async ({ request }) => {
+      // Arrange
+      const endpoint = `${apiUrl}/brands`;
+
+      // Act
+      const response = await request.get(endpoint);
+      const body = await response.json();
+
+      // Assert
+      expect(response.status()).toBe(200);
+      expect(Array.isArray(body)).toBeTruthy();
+      expect(body.length).toBeGreaterThan(0);
+      expect(body[0]).toHaveProperty("id");
+      expect(body[0]).toHaveProperty("name");
+    },
+  );
 });

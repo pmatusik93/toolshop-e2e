@@ -9,8 +9,7 @@ Autor: Paweł Matusik
 
 ## W skrócie
 
-- **10 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
-- **5 przypadków manualnych** opisanych w stylu TestRail: [docs/test-cases.md](docs/test-cases.md)
+- **12 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
 - **CI w GitHub Actions** przy każdym push i **raport online**: [najnowszy raport](https://pmatusik93.github.io/toolshop-e2e/)
 - Szczere **ograniczenia** środowiska (Cloudflare, publiczna baza) opisane niżej
 
@@ -35,9 +34,10 @@ Autor: Paweł Matusik
 | TC-008 | API | Regresja | `GET /products/nonexistent` → 404                     | ✅     |
 | TC-009 | API | Regresja | `GET /users/me` bez tokenu → 401                      | ✅     |
 | TC-010 | API | Regresja | `POST /users/login` poprawne dane → 200 i token       | ✅     |
+| TC-011 | API | Regresja | `GET /categories` zwraca listę kategorii             | ✅     |
+| TC-012 | API | Regresja | `GET /brands` zwraca listę marek                      | ✅     |
 
 Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --grep @smoke`.
-Pełny opis przypadków (automatycznych i manualnych): [docs/test-cases.md](docs/test-cases.md).
 
 ## Obserwacje
 
