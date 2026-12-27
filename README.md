@@ -9,7 +9,7 @@ Autor: Paweł Matusik
 
 ## W skrócie
 
-- **13 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
+- **15 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
 - **CI w GitHub Actions** przy każdym push i **raport online**: [najnowszy raport](https://pmatusik93.github.io/toolshop-e2e/)
 - Szczere **ograniczenia** środowiska (Cloudflare, publiczna baza) opisane niżej
 
@@ -37,6 +37,8 @@ Autor: Paweł Matusik
 | TC-011 | API | Regresja | `GET /categories` zwraca listę kategorii             | ✅     |
 | TC-012 | API | Regresja | `GET /brands` zwraca listę marek                      | ✅     |
 | TC-013 | API | Regresja | `GET /users/me` z tokenem zwraca poprawny profil      | ✅     |
+| TC-014 | UI  | Smoke    | Wyszukiwanie nieistniejącego produktu                 | ✅     |
+| TC-015 | UI  | Smoke    | Filtrowanie produktów po kategorii                   | ✅     |
 
 Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --grep @smoke`.
 

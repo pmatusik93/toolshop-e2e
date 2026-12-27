@@ -79,4 +79,5 @@ test.describe("Products API", { tag: "@api" }, () => {
       expect(body[0]).toHaveProperty("name");
     },
   );
+
 });

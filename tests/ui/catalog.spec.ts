@@ -1,0 +1,47 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("Catalog UI", { tag: "@ui" }, () => {
+  test(
+    "[TC-014] wyszukiwanie nieistniejącego produktu",
+    { tag: "@regression" },
+    async ({ page }) => {
+      // Arrange
+      const query = "nieistniejacy-produkt";
+
+      // Act
+      await page.goto("/");
+      await page.getByTestId("search-query").fill(query);
+      await page.getByTestId("search-submit").click();
+
+      // Assert
+      await expect(page.getByTestId("no-results")).toContainText("no products");
+    },
+  );
+
+  test.only(
+    "[TC-015] filtrowanie produktów po kategorii",
+    { tag: "@smoke" },
+    async ({ page }) => {
+      // Arrange
+      const hammerCategory = page.getByRole("checkbox", {
+        name: "Hammer",
+        exact: true,
+      });
+      const productNames = page.getByTestId("product-name");
+
+      // Act
+      await page.goto("/");
+      await hammerCategory.check();
+
+      // Assert
+      await expect(hammerCategory).toBeChecked();
+      await expect(productNames.first()).toContainText(/Hammer/i);
+
+      const names = await productNames.allTextContents();
+      expect(names.length).toBeGreaterThan(0);
+      for (const name of names) {
+        expect(name).toMatch(/Hammer/i);
+      }
+    },
+  );
+});
