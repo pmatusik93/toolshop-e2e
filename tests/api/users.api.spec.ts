@@ -104,4 +104,30 @@ test.describe("Authentication API", { tag: "@api" }, () => {
       expect(body).toHaveProperty("access_token");
     },
   );
+
+  test(
+    "[TC-013] GET /users/me z poprawnym tokenem zwraca profil",
+    { tag: "@regression" },
+    async ({ request }) => {
+      // Arrange
+      const api = new ApiClient(request);
+      const unique = Date.now().toString();
+      const user = await api.registerUser(unique);
+      const loginResponse = await api.login(user.email, user.password);
+      const loginBody = await loginResponse.json();
+      const token = loginBody.access_token;
+
+      // Act
+      const response = await request.get(`${apiUrl}/users/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const body = await response.json();
+
+      // Assert
+      expect(response.status()).toBe(200);
+      expect(body).toHaveProperty("email", user.email);
+    },
+  );
 });
