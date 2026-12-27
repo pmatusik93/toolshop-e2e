@@ -44,4 +44,24 @@ test.describe("Catalog UI", { tag: "@ui" }, () => {
       }
     },
   );
+
+  test(
+    "[TC-016] otwarcie szczegółów produktu",
+    { tag: "@smoke" },
+    async ({ page }) => {
+      // Arrange
+      const firstProduct = page.getByTestId("product-name").first();
+
+      // Act
+      await page.goto("/");
+      const productName = await firstProduct.innerText();
+      await firstProduct.click();
+
+      // Assert
+      await expect(page).toHaveURL(/\/product\//);
+      await expect(page.getByTestId("product-name")).toHaveText(productName);
+      await expect(page.getByTestId("unit-price")).toHaveText(/\d+\.\d{2}/);
+      await expect(page.getByTestId("product-description")).not.toBeEmpty();
+    },
+  );
 });
