@@ -18,7 +18,6 @@ Autor: Paweł Matusik
 - Playwright + TypeScript
 - GH Actions (push i pull request do `main` / `master`), raport na GitHub Pages
 - dotenv (opcjonalna konfiguracja lokalna)
-- Prettier
 
 ## Pokrycie testami
 
@@ -41,7 +40,7 @@ Autor: Paweł Matusik
 | TC-015 | UI  | Smoke    | Filtrowanie produktów po kategorii                   | ✅     |
 | TC-016 | UI  | Smoke    | Otwarcie szczegółów produktu                          | ✅     |
 
-Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --grep @smoke`.
+Testy mają tagi obszaru i trybu uruchomienia (`@ui`, `@api`, `@smoke`, `@regression`), np. `npx playwright test --grep @smoke`.
 
 ## Obserwacje
 
@@ -51,10 +50,16 @@ Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --g
 ## Struktura projektu
 
 ```
+.github/
+└─ workflows/
+   └─ playwright.yml  # CI i publikacja raportu HTML
+api/
+└─ ApiClient.ts       # wspólne operacje rejestracji i logowania przez API
 tests/
-├─ smoke/        # podstawowe testy UI, np. dostępność strony i logowanie
-├─ ui/           # testy funkcjonalne interfejsu, np. katalog produktów
-└─ api/          # testy REST API (products, users)
+├─ smoke/             # podstawowe testy UI, np. dostępność strony i logowanie
+├─ ui/                # testy funkcjonalne interfejsu, np. katalog produktów
+└─ api/               # testy REST API (products, users)
+playwright.config.ts   # konfiguracja przeglądarki, raportu i zmiennych środowiskowych
 ```
 
 ## Uruchomienie lokalne
@@ -85,7 +90,7 @@ Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run →
 
 ## Plan rozwoju
 
-- [ ] Testy regresyjne: wyszukiwarka, katalog, koszyk
+- [ ] Kolejne testy regresyjne koszyka i checkoutu
 - [ ] Page Object Model i fixtures
 - [ ] Scenariusz E2E: zakup produktu
 - [ ] Kolejne testy API (m.in. zabezpieczenie `DELETE /users/{id}` → 403)
@@ -95,8 +100,8 @@ Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run →
 ## Ograniczenia
 
 Testy działają na publicznej, współdzielonej instancji demo, więc dane
-i konta mogą się zmieniać. Dlatego każdy test jest niezależny (sam tworzy potrzebnego
-użytkownika przez API z unikalnym e-mailem i hasłem), a CI ponawia nieudane próby.
+i konta mogą się zmieniać. Każdy scenariusz wymagający użytkownika sam tworzy konto
+przez API z unikalnym e-mailem i hasłem, a CI ponawia nieudane próby.
 Zwykły użytkownik nie może usuwać kont (`DELETE /users/{id}` → 403), więc każdy przebieg
 zostawia kilka kont testowych w bazie demo.
 
