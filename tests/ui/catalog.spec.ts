@@ -64,4 +64,26 @@ test.describe("Catalog UI", { tag: "@ui" }, () => {
       await expect(page.getByTestId("product-description")).not.toBeEmpty();
     },
   );
+
+  test(
+    "[TC-017] dodanie produktu do koszyka",
+    { tag: "@smoke" },
+    async ({ page }) => {
+      // Arrange
+      const firstProduct = page.getByTestId("product-name").first();
+
+      // Act
+      await page.goto("/");
+      const productName = await firstProduct.innerText();
+      await firstProduct.click();
+      await page.getByTestId("add-to-cart").click();
+      await expect(page.getByTestId("cart-quantity")).toContainText("1");
+      await page.getByTestId("nav-cart").click();
+
+      // Assert
+      await expect(page).toHaveURL(/\/checkout/);
+      await expect(page.getByTestId("product-title")).toHaveText(productName);
+      await expect(page.getByTestId("product-quantity")).toHaveValue("1");
+    },
+  );
 });
