@@ -9,14 +9,14 @@ Autor: Paweł Matusik
 
 ## W skrócie
 
-- **15 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
-- **CI w GitHub Actions** przy każdym push i **raport online**: [najnowszy raport](https://pmatusik93.github.io/toolshop-e2e/)
+- **16 testów automatycznych** (UI + API) w Playwright + TypeScript, ze wzorcem AAA i tagami `@smoke` / `@regression`
+- **CI w GitHub Actions** dla zmian na `main` / `master` oraz pull requestów do tych gałęzi i **raport online**: [najnowszy raport](https://pmatusik93.github.io/toolshop-e2e/)
 - Szczere **ograniczenia** środowiska (Cloudflare, publiczna baza) opisane niżej
 
 ## Stack
 
 - Playwright + TypeScript
-- GH Actions (uruchomienie przy każdym push i pull request), raport na GitHub Pages
+- GH Actions (push i pull request do `main` / `master`), raport na GitHub Pages
 - dotenv (opcjonalna konfiguracja lokalna)
 - Prettier
 
@@ -34,11 +34,12 @@ Autor: Paweł Matusik
 | TC-008 | API | Regresja | `GET /products/nonexistent` → 404                     | ✅     |
 | TC-009 | API | Regresja | `GET /users/me` bez tokenu → 401                      | ✅     |
 | TC-010 | API | Regresja | `POST /users/login` poprawne dane → 200 i token       | ✅     |
-| TC-011 | API | Regresja | `GET /categories` zwraca listę kategorii             | ✅     |
-| TC-012 | API | Regresja | `GET /brands` zwraca listę marek                      | ✅     |
+| TC-011 | API | Smoke + Regresja | `GET /categories` zwraca listę kategorii             | ✅     |
+| TC-012 | API | Smoke + Regresja | `GET /brands` zwraca listę marek                      | ✅     |
 | TC-013 | API | Regresja | `GET /users/me` z tokenem zwraca poprawny profil      | ✅     |
-| TC-014 | UI  | Smoke    | Wyszukiwanie nieistniejącego produktu                 | ✅     |
+| TC-014 | UI  | Regresja | Wyszukiwanie nieistniejącego produktu                 | ✅     |
 | TC-015 | UI  | Smoke    | Filtrowanie produktów po kategorii                   | ✅     |
+| TC-016 | UI  | Smoke    | Otwarcie szczegółów produktu                          | ✅     |
 
 Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --grep @smoke`.
 
@@ -51,10 +52,9 @@ Testy mają tagi (`@smoke`, `@regression`, `@api`), np. `npx playwright test --g
 
 ```
 tests/
-├─ smoke/        # testy UI "czy aplikacja żyje"
-├─ api/          # testy REST API (products, users)
-├─ functional/   # (w planach) testy regresyjne
-└─ e2e/          # (w planach) pełne scenariusze
+├─ smoke/        # podstawowe testy UI, np. dostępność strony i logowanie
+├─ ui/           # testy funkcjonalne interfejsu, np. katalog produktów
+└─ api/          # testy REST API (products, users)
 ```
 
 ## Uruchomienie lokalne
@@ -88,7 +88,7 @@ Raport jest też zapisywany jako artefakt przebiegu (Actions → wybrany run →
 - [ ] Testy regresyjne: wyszukiwarka, katalog, koszyk
 - [ ] Page Object Model i fixtures
 - [ ] Scenariusz E2E: zakup produktu
-- [ ] Kolejne testy API (`/categories`, `/brands`, zabezpieczenie `DELETE /users/{id}` → 403)
+- [ ] Kolejne testy API (m.in. zabezpieczenie `DELETE /users/{id}` → 403)
 - [ ] Nightly (cron)
 - [ ] Testy wydajnościowe JMeter
 
