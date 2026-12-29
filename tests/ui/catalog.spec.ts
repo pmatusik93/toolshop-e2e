@@ -111,4 +111,30 @@ test.describe("Catalog UI", { tag: "@ui" }, () => {
       await page.keyboard.press("Tab");
     },
   );
+
+  test.only(
+    "[TC-019] usunięcie produktu z koszyka",
+    { tag: "@smoke" },
+    async ({ page }) => {
+      // Arrange
+      const firstProduct = page.getByTestId("product-name").first();
+
+      // Act
+      await page.goto("/");
+      const productName = await firstProduct.innerText();
+      await firstProduct.click();
+      await page.getByTestId("add-to-cart").click();
+      await expect(page.getByTestId("cart-quantity")).toContainText("1");
+      await page.getByTestId("nav-cart").click();
+
+      // Assert
+      await expect(page).toHaveURL(/\/checkout/);
+      await expect(page.getByTestId("product-title")).toHaveText(productName);
+      await expect(page.getByTestId("product-quantity")).toHaveValue("1");
+      await page.locator(".btn.btn-danger").click();
+      await expect(
+        page.getByText("The cart is empty. Nothing to display."),
+      ).toBeVisible();
+    },
+  );
 });
